@@ -50,6 +50,7 @@ The primary practice theme in this workspace is **Scenario 3: Multi-Agent Resear
 | Refinement loops and coverage | Gap detection, targeted re-delegation, completeness checks | [notes/refinement-loops-and-coverage.md](notes/refinement-loops-and-coverage.md) |
 | Practice: research coordinator | Hands-on benchmark for renewable-energy breadth coverage | [notes/practice-hub-spoke-research-coordinator.md](notes/practice-hub-spoke-research-coordinator.md) |
 | Practice: structured metadata passing | Hands-on benchmark for preserving attribution through synthesis | [src/structured_metadata_exercise](src/structured_metadata_exercise) |
+| Practice: programmatic FinOps gate | Hands-on benchmark for deterministic refund prerequisites and handoff summaries | [src/programmatic_finops](src/programmatic_finops) |
 
 ## Exercise documentation
 
@@ -59,6 +60,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | --- | --- | --- | --- |
 | Research coordinator | [docs/research_coordinator.md](docs/research_coordinator.md) | Hub-and-spoke flow, decomposition, subagent context passing, coverage scoring, iterative refinement, extension points, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m research_coordinator.cli --topic "renewable energy technologies" --offline` |
 | Structured metadata exercise | [docs/structured_metadata_exercise.md](docs/structured_metadata_exercise.md) | Agent/Task spawning equivalent, scoped subagent definitions, structured metadata contracts, parallel fanout, attribution validation, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m structured_metadata_exercise.demo` |
+| Programmatic FinOps gate | [docs/programmatic_finops.md](docs/programmatic_finops.md) | Customer support tools, deterministic refund prerequisite gate, bypass testing, structured handoff, and multi-concern escalation diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m programmatic_finops.demo` |
 
 ### Exercise process-flow focus
 
@@ -66,6 +68,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | --- | --- | --- |
 | `src/research_coordinator/` | Coordinator owns decomposition, delegation, aggregation, coverage evaluation, and re-delegation. | Renewable-energy reports cover solar, wind, geothermal, tidal, biomass, and fusion with 100% completeness. |
 | `src/structured_metadata_exercise/` | Coordinator preserves structured metadata from research subagents through synthesis. | Every synthesized claim has source URL, document name, page number, confidence, and retrieving subagent. |
+| `src/programmatic_finops/` | Tool handler enforces financial prerequisites independent of prompt behavior. | Direct refund attempts are blocked until `get_customer` verifies the customer in session state. |
 
 ### Verification
 
@@ -73,6 +76,12 @@ Run the focused structured metadata tests:
 
 ```bash
 ../.venv/bin/python -m pytest tests/test_structured_metadata_exercise.py
+```
+
+Run the focused programmatic FinOps tests:
+
+```bash
+../.venv/bin/python -m pytest tests/test_programmatic_finops.py
 ```
 
 Run the research coordinator offline benchmark:
@@ -110,8 +119,9 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 2. Master Domain 1 with the orchestration notes in the table above.
 3. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
 4. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
-5. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
-6. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
+5. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
+6. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
+7. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
 
 ## Repository layout
 
@@ -119,9 +129,11 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 .
 ├── README.md
 ├── docs/
+│   ├── programmatic_finops.md
 │   ├── research_coordinator.md
 │   └── structured_metadata_exercise.md
 ├── src/
+│   ├── programmatic_finops/
 │   ├── research_coordinator/
 │   └── structured_metadata_exercise/
 └── notes/
@@ -141,5 +153,6 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 | Domain 1 orchestration notes | Added |
 | Hands-on research coordinator practice | Added |
 | Structured metadata context-passing practice | Added |
+| Programmatic FinOps prerequisite gate practice | Added |
 | Process-flow documentation for exercises | Added |
 | Domains 2–5 deep notes | Seeded in overview; expand next |
