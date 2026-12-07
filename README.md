@@ -49,6 +49,37 @@ The primary practice theme in this workspace is **Scenario 3: Multi-Agent Resear
 | Subagent context passing | Isolation rules and explicit prompt packing | [notes/subagent-context-passing.md](notes/subagent-context-passing.md) |
 | Refinement loops and coverage | Gap detection, targeted re-delegation, completeness checks | [notes/refinement-loops-and-coverage.md](notes/refinement-loops-and-coverage.md) |
 | Practice: research coordinator | Hands-on benchmark for renewable-energy breadth coverage | [notes/practice-hub-spoke-research-coordinator.md](notes/practice-hub-spoke-research-coordinator.md) |
+| Practice: structured metadata passing | Hands-on benchmark for preserving attribution through synthesis | [src/structured_metadata_exercise](src/structured_metadata_exercise) |
+
+## Exercise documentation
+
+The `docs/` folder contains process-flow and implementation documentation for the hands-on exercises in `src/`.
+
+| Exercise | Documentation | What it covers | Run command |
+| --- | --- | --- | --- |
+| Research coordinator | [docs/research_coordinator.md](docs/research_coordinator.md) | Hub-and-spoke flow, decomposition, subagent context passing, coverage scoring, iterative refinement, extension points, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m research_coordinator.cli --topic "renewable energy technologies" --offline` |
+| Structured metadata exercise | [docs/structured_metadata_exercise.md](docs/structured_metadata_exercise.md) | Agent/Task spawning equivalent, scoped subagent definitions, structured metadata contracts, parallel fanout, attribution validation, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m structured_metadata_exercise.demo` |
+
+### Exercise process-flow focus
+
+| Exercise | Primary CCAR-F pattern | Success signal |
+| --- | --- | --- |
+| `src/research_coordinator/` | Coordinator owns decomposition, delegation, aggregation, coverage evaluation, and re-delegation. | Renewable-energy reports cover solar, wind, geothermal, tidal, biomass, and fusion with 100% completeness. |
+| `src/structured_metadata_exercise/` | Coordinator preserves structured metadata from research subagents through synthesis. | Every synthesized claim has source URL, document name, page number, confidence, and retrieving subagent. |
+
+### Verification
+
+Run the focused structured metadata tests:
+
+```bash
+../.venv/bin/python -m pytest tests/test_structured_metadata_exercise.py
+```
+
+Run the research coordinator offline benchmark:
+
+```bash
+PYTHONPATH=src ../.venv/bin/python -m research_coordinator.cli --topic "renewable energy technologies" --offline
+```
 
 ## Exam scenarios to rehearse
 
@@ -78,14 +109,21 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 1. Read [Exam domains overview](notes/exam-domains-overview.md).
 2. Master Domain 1 with the orchestration notes in the table above.
 3. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
-4. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
-5. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
+4. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
+5. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
+6. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
 
 ## Repository layout
 
 ```text
 .
 ├── README.md
+├── docs/
+│   ├── research_coordinator.md
+│   └── structured_metadata_exercise.md
+├── src/
+│   ├── research_coordinator/
+│   └── structured_metadata_exercise/
 └── notes/
     ├── exam-domains-overview.md
     ├── sessions-and-orchestration.md
@@ -102,4 +140,6 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 | Exam blueprint notes | In progress |
 | Domain 1 orchestration notes | Added |
 | Hands-on research coordinator practice | Added |
+| Structured metadata context-passing practice | Added |
+| Process-flow documentation for exercises | Added |
 | Domains 2–5 deep notes | Seeded in overview; expand next |
