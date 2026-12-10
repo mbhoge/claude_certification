@@ -49,6 +49,7 @@ The primary practice theme in this workspace is **Scenario 3: Multi-Agent Resear
 | Subagent context passing | Isolation rules and explicit prompt packing | [notes/subagent-context-passing.md](notes/subagent-context-passing.md) |
 | Refinement loops and coverage | Gap detection, targeted re-delegation, completeness checks | [notes/refinement-loops-and-coverage.md](notes/refinement-loops-and-coverage.md) |
 | Practice: Agent SDK hooks | Hands-on benchmark for PostToolUse normalization and PreToolUse policy enforcement | [src/agent_sdk_hooks](src/agent_sdk_hooks) |
+| Practice: multi-pass code review | Hands-on benchmark for attention dilution, per-file passes, and cross-file integration review | [src/multi_pass_code_review](src/multi_pass_code_review) |
 | Practice: multi-tool agent loop | Hands-on benchmark for `stop_reason`-driven tool execution | [src/multi_tool_agent_loop](src/multi_tool_agent_loop) |
 | Practice: research coordinator | Hands-on benchmark for renewable-energy breadth coverage | [notes/practice-hub-spoke-research-coordinator.md](notes/practice-hub-spoke-research-coordinator.md) |
 | Practice: structured metadata passing | Hands-on benchmark for preserving attribution through synthesis | [src/structured_metadata_exercise](src/structured_metadata_exercise) |
@@ -61,6 +62,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | Exercise | Documentation | What it covers | Run command |
 | --- | --- | --- | --- |
 | Agent SDK hooks | [docs/agent_sdk_hooks.md](docs/agent_sdk_hooks.md) | PostToolUse data normalization, PreToolUse refund and AML policy enforcement, session-state updates, and blocked-operation diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m agent_sdk_hooks.demo` |
+| Multi-pass code review | [docs/multi_pass_code_review.md](docs/multi_pass_code_review.md) | Single-pass attention dilution, per-file local analysis, cross-file integration checks, and comparison metrics. | `PYTHONPATH=src ../.venv/bin/python -m multi_pass_code_review.demo` |
 | Multi-tool agent loop | [docs/multi_tool_agent_loop.md](docs/multi_tool_agent_loop.md) | Claude API loop lifecycle, JSON Schema tools, `tool_use` handling, tool-result messages, `end_turn` completion, and safety cap diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m multi_tool_agent_loop.demo` |
 | Research coordinator | [docs/research_coordinator.md](docs/research_coordinator.md) | Hub-and-spoke flow, decomposition, subagent context passing, coverage scoring, iterative refinement, extension points, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m research_coordinator.cli --topic "renewable energy technologies" --offline` |
 | Structured metadata exercise | [docs/structured_metadata_exercise.md](docs/structured_metadata_exercise.md) | Agent/Task spawning equivalent, scoped subagent definitions, structured metadata contracts, parallel fanout, attribution validation, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m structured_metadata_exercise.demo` |
@@ -71,6 +73,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | Exercise | Primary CCAR-F pattern | Success signal |
 | --- | --- | --- |
 | `src/agent_sdk_hooks/` | PostToolUse normalizes data after execution; PreToolUse blocks unsafe actions before execution. | Mixed tool outputs become ISO dates and English statuses; denied refunds/transfers never execute. |
+| `src/multi_pass_code_review/` | Decompose large code reviews into local per-file passes plus a cross-file integration pass. | Multi-pass finds more issues, keeps depth consistent through the last file, and records single-pass contradiction artefacts. |
 | `src/multi_tool_agent_loop/` | Agent loop continues on `tool_use` and stops on `end_turn`. | Stub scenario performs search, then calculation, then final answer before the safety cap. |
 | `src/research_coordinator/` | Coordinator owns decomposition, delegation, aggregation, coverage evaluation, and re-delegation. | Renewable-energy reports cover solar, wind, geothermal, tidal, biomass, and fusion with 100% completeness. |
 | `src/structured_metadata_exercise/` | Coordinator preserves structured metadata from research subagents through synthesis. | Every synthesized claim has source URL, document name, page number, confidence, and retrieving subagent. |
@@ -82,6 +85,12 @@ Run the focused Agent SDK hooks tests:
 
 ```bash
 ../.venv/bin/python -m pytest tests/test_agent_sdk_hooks.py
+```
+
+Run the focused multi-pass code review tests:
+
+```bash
+../.venv/bin/python -m pytest tests/test_multi_pass_code_review.py
 ```
 
 Run the focused multi-tool agent loop tests:
@@ -136,12 +145,13 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 1. Read [Exam domains overview](notes/exam-domains-overview.md).
 2. Master Domain 1 with the orchestration notes in the table above.
 3. Complete the [Agent SDK hooks exercise](src/agent_sdk_hooks) to practice normalization and policy enforcement.
-4. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
-5. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
-6. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
-7. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
-8. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
-9. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
+4. Complete the [multi-pass code review exercise](src/multi_pass_code_review) to practice structural context decomposition.
+5. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
+6. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
+7. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
+8. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
+9. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
+10. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
 
 ## Repository layout
 
@@ -150,12 +160,14 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 ├── README.md
 ├── docs/
 │   ├── agent_sdk_hooks.md
+│   ├── multi_pass_code_review.md
 │   ├── multi_tool_agent_loop.md
 │   ├── programmatic_finops.md
 │   ├── research_coordinator.md
 │   └── structured_metadata_exercise.md
 ├── src/
 │   ├── agent_sdk_hooks/
+│   ├── multi_pass_code_review/
 │   ├── multi_tool_agent_loop/
 │   ├── programmatic_finops/
 │   ├── research_coordinator/
@@ -176,6 +188,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 | Exam blueprint notes | In progress |
 | Domain 1 orchestration notes | Added |
 | Agent SDK hooks normalization and policy practice | Added |
+| Multi-pass code review practice | Added |
 | Multi-tool agent loop practice | Added |
 | Hands-on research coordinator practice | Added |
 | Structured metadata context-passing practice | Added |
