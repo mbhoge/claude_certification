@@ -49,6 +49,7 @@ The primary practice theme in this workspace is **Scenario 3: Multi-Agent Resear
 | Subagent context passing | Isolation rules and explicit prompt packing | [notes/subagent-context-passing.md](notes/subagent-context-passing.md) |
 | Refinement loops and coverage | Gap detection, targeted re-delegation, completeness checks | [notes/refinement-loops-and-coverage.md](notes/refinement-loops-and-coverage.md) |
 | Practice: Agent SDK hooks | Hands-on benchmark for PostToolUse normalization and PreToolUse policy enforcement | [src/agent_sdk_hooks](src/agent_sdk_hooks) |
+| Practice: MCP scoping and env vars | Hands-on benchmark for project vs user MCP scope, `${GITHUB_TOKEN}` expansion, resources, and rich tool descriptions | [src/mcp_scoping](src/mcp_scoping) |
 | Practice: MCP structured errors | Hands-on benchmark for error categories, retryability metadata, and recovery branching | [src/mcp_structured_errors](src/mcp_structured_errors) |
 | Practice: multi-pass code review | Hands-on benchmark for attention dilution, per-file passes, and cross-file integration review | [src/multi_pass_code_review](src/multi_pass_code_review) |
 | Practice: multi-tool agent loop | Hands-on benchmark for `stop_reason`-driven tool execution | [src/multi_tool_agent_loop](src/multi_tool_agent_loop) |
@@ -65,6 +66,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | Exercise | Documentation | What it covers | Run command |
 | --- | --- | --- | --- |
 | Agent SDK hooks | [docs/agent_sdk_hooks.md](docs/agent_sdk_hooks.md) | PostToolUse data normalization, PreToolUse refund and AML policy enforcement, session-state updates, and blocked-operation diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m agent_sdk_hooks.demo` |
+| MCP scoping | [docs/mcp_scoping.md](docs/mcp_scoping.md) | Project `.mcp.json` vs user `~/.claude.json`, `${GITHUB_TOKEN}` expansion, schema resources, and enhanced tool descriptions. | `PYTHONPATH=src ../.venv/bin/python -m mcp_scoping.demo` |
 | MCP structured errors | [docs/mcp_structured_errors.md](docs/mcp_structured_errors.md) | Structured tool errors, retryability metadata, empty-result success, and category-specific agent recovery. | `PYTHONPATH=src ../.venv/bin/python -m mcp_structured_errors.demo` |
 | Multi-pass code review | [docs/multi_pass_code_review.md](docs/multi_pass_code_review.md) | Single-pass attention dilution, per-file local analysis, cross-file integration checks, and comparison metrics. | `PYTHONPATH=src ../.venv/bin/python -m multi_pass_code_review.demo` |
 | Multi-tool agent loop | [docs/multi_tool_agent_loop.md](docs/multi_tool_agent_loop.md) | Claude API loop lifecycle, JSON Schema tools, `tool_use` handling, tool-result messages, `end_turn` completion, and safety cap diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m multi_tool_agent_loop.demo` |
@@ -79,6 +81,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | Exercise | Primary CCAR-F pattern | Success signal |
 | --- | --- | --- |
 | `src/agent_sdk_hooks/` | PostToolUse normalizes data after execution; PreToolUse blocks unsafe actions before execution. | Mixed tool outputs become ISO dates and English statuses; denied refunds/transfers never execute. |
+| `src/mcp_scoping/` | Team servers in `.mcp.json`, personal servers in `~/.claude.json`, resources + rich descriptions. | Project config uses `${GITHUB_TOKEN}`; schema resource is readable; `search_codebase` beats Grep for semantic queries. |
 | `src/mcp_structured_errors/` | MCP-style tools return typed errors with retryability metadata. | Agent retries transient errors, fixes validation, escalates business issues, requests credentials, and does not retry empty success. |
 | `src/multi_pass_code_review/` | Decompose large code reviews into local per-file passes plus a cross-file integration pass. | Multi-pass finds more issues, keeps depth consistent through the last file, and records single-pass contradiction artefacts. |
 | `src/multi_tool_agent_loop/` | Agent loop continues on `tool_use` and stops on `end_turn`. | Stub scenario performs search, then calculation, then final answer before the safety cap. |
@@ -94,6 +97,12 @@ Run the focused Agent SDK hooks tests:
 
 ```bash
 ../.venv/bin/python -m pytest tests/test_agent_sdk_hooks.py
+```
+
+Run the focused MCP scoping tests:
+
+```bash
+../.venv/bin/python -m pytest tests/test_mcp_scoping.py
 ```
 
 Run the focused MCP structured errors tests:
@@ -172,24 +181,27 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 1. Read [Exam domains overview](notes/exam-domains-overview.md).
 2. Master Domain 1 with the orchestration notes in the table above.
 3. Complete the [Agent SDK hooks exercise](src/agent_sdk_hooks) to practice normalization and policy enforcement.
-4. Complete the [MCP structured errors exercise](src/mcp_structured_errors) to practice retryability-aware tool recovery.
-5. Complete the [multi-pass code review exercise](src/multi_pass_code_review) to practice structural context decomposition.
-6. Complete the [session management strategies exercise](src/session_management_strategies) to practice resume versus fresh-start decisions.
-7. Complete the [spoke tool assignment exercise](src/spoke_tool_assignment) to practice role-scoped tools and forced tool_choice.
-8. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
-9. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
-10. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
-11. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
-12. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
-13. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
+4. Complete the [MCP scoping exercise](src/mcp_scoping) to practice project vs user scope, env-var secrets, and resources.
+5. Complete the [MCP structured errors exercise](src/mcp_structured_errors) to practice retryability-aware tool recovery.
+6. Complete the [multi-pass code review exercise](src/multi_pass_code_review) to practice structural context decomposition.
+7. Complete the [session management strategies exercise](src/session_management_strategies) to practice resume versus fresh-start decisions.
+8. Complete the [spoke tool assignment exercise](src/spoke_tool_assignment) to practice role-scoped tools and forced tool_choice.
+9. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
+10. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
+11. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
+12. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
+13. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
+14. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
 
 ## Repository layout
 
 ```text
 .
 ├── README.md
+├── .mcp.json
 ├── docs/
 │   ├── agent_sdk_hooks.md
+│   ├── mcp_scoping.md
 │   ├── mcp_structured_errors.md
 │   ├── multi_pass_code_review.md
 │   ├── multi_tool_agent_loop.md
@@ -200,6 +212,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 │   └── structured_metadata_exercise.md
 ├── src/
 │   ├── agent_sdk_hooks/
+│   ├── mcp_scoping/
 │   ├── mcp_structured_errors/
 │   ├── multi_pass_code_review/
 │   ├── multi_tool_agent_loop/
@@ -224,6 +237,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 | Exam blueprint notes | In progress |
 | Domain 1 orchestration notes | Added |
 | Agent SDK hooks normalization and policy practice | Added |
+| MCP scoping and environment-variable practice | Added |
 | MCP structured errors practice | Added |
 | Multi-pass code review practice | Added |
 | Multi-tool agent loop practice | Added |
