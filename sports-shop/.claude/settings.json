@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": ["Bash"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/log-tool.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -55,6 +55,7 @@ The primary practice theme in this workspace is **Scenario 3: Multi-Agent Resear
 | Practice: multi-tool agent loop | Hands-on benchmark for `stop_reason`-driven tool execution | [src/multi_tool_agent_loop](src/multi_tool_agent_loop) |
 | Practice: research coordinator | Hands-on benchmark for renewable-energy breadth coverage | [notes/practice-hub-spoke-research-coordinator.md](notes/practice-hub-spoke-research-coordinator.md) |
 | Practice: session management strategies | Hands-on benchmark for resume safety, stale context, and summary injection | [src/session_management_strategies](src/session_management_strategies) |
+| Practice: sports shop tool trace | Hands-on benchmark for Grep/Glob/Edit with Bash denied and PreToolUse tool logging | [src/sports_shop_trace](src/sports_shop_trace) |
 | Practice: spoke tool assignment | Hands-on benchmark for role-scoped tools, forced tool_choice, and least-privilege document loading | [src/spoke_tool_assignment](src/spoke_tool_assignment) |
 | Practice: structured metadata passing | Hands-on benchmark for preserving attribution through synthesis | [src/structured_metadata_exercise](src/structured_metadata_exercise) |
 | Practice: programmatic FinOps gate | Hands-on benchmark for deterministic refund prerequisites and handoff summaries | [src/programmatic_finops](src/programmatic_finops) |
@@ -72,6 +73,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | Multi-tool agent loop | [docs/multi_tool_agent_loop.md](docs/multi_tool_agent_loop.md) | Claude API loop lifecycle, JSON Schema tools, `tool_use` handling, tool-result messages, `end_turn` completion, and safety cap diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m multi_tool_agent_loop.demo` |
 | Research coordinator | [docs/research_coordinator.md](docs/research_coordinator.md) | Hub-and-spoke flow, decomposition, subagent context passing, coverage scoring, iterative refinement, extension points, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m research_coordinator.cli --topic "renewable energy technologies" --offline` |
 | Session management strategies | [docs/session_management_strategies.md](docs/session_management_strategies.md) | Named sessions, stale resume after file changes, structured summary injection, and targeted fresh re-analysis. | `PYTHONPATH=src ../.venv/bin/python -m session_management_strategies.demo` |
+| Sports shop tool trace | [docs/sports_shop_trace.md](docs/sports_shop_trace.md) | Bash-denied Claude Code lab, PreToolUse tool log, Grep callers, Glob tests, barrel aliases, and Edit uniqueness. | `PYTHONPATH=src ../.venv/bin/python -m sports_shop_trace.demo` |
 | Spoke tool assignment | [docs/spoke_tool_assignment.md](docs/spoke_tool_assignment.md) | Role-scoped 4–5 tool sets, forced extract_metadata, scoped verify_fact, and constrained load_document. | `PYTHONPATH=src ../.venv/bin/python -m spoke_tool_assignment.demo` |
 | Structured metadata exercise | [docs/structured_metadata_exercise.md](docs/structured_metadata_exercise.md) | Agent/Task spawning equivalent, scoped subagent definitions, structured metadata contracts, parallel fanout, attribution validation, and failure diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m structured_metadata_exercise.demo` |
 | Programmatic FinOps gate | [docs/programmatic_finops.md](docs/programmatic_finops.md) | Customer support tools, deterministic refund prerequisite gate, bypass testing, structured handoff, and multi-concern escalation diagnostics. | `PYTHONPATH=src ../.venv/bin/python -m programmatic_finops.demo` |
@@ -87,6 +89,7 @@ The `docs/` folder contains process-flow and implementation documentation for th
 | `src/multi_tool_agent_loop/` | Agent loop continues on `tool_use` and stops on `end_turn`. | Stub scenario performs search, then calculation, then final answer before the safety cap. |
 | `src/research_coordinator/` | Coordinator owns decomposition, delegation, aggregation, coverage evaluation, and re-delegation. | Renewable-energy reports cover solar, wind, geothermal, tidal, biomass, and fusion with 100% completeness. |
 | `src/session_management_strategies/` | Resume named sessions only when file state has not diverged; use fresh summary injection after edits. | Resume gives stale advice for fixed files; fresh targeted re-analysis stays consistent. |
+| `src/sports_shop_trace/` | Deny Bash; Grep callers, Glob tests, Edit changes; log tools via PreToolUse. | Offline workflow uses Grep→Glob→alias Grep→Edit; short Edit fails uniqueness on RefundHandler. |
 | `src/spoke_tool_assignment/` | Give each agent 4–5 role-scoped tools; force mandatory first steps; constrain document loading. | End-to-end log uses all three agents with zero cross-role misuse. |
 | `src/structured_metadata_exercise/` | Coordinator preserves structured metadata from research subagents through synthesis. | Every synthesized claim has source URL, document name, page number, confidence, and retrieving subagent. |
 | `src/programmatic_finops/` | Tool handler enforces financial prerequisites independent of prompt behavior. | Direct refund attempts are blocked until `get_customer` verifies the customer in session state. |
@@ -127,6 +130,12 @@ Run the focused session management strategy tests:
 
 ```bash
 ../.venv/bin/python -m pytest tests/test_session_management_strategies.py
+```
+
+Run the focused sports shop tool trace tests:
+
+```bash
+../.venv/bin/python -m pytest tests/test_sports_shop_trace.py
 ```
 
 Run the focused spoke tool assignment tests:
@@ -186,12 +195,13 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 6. Complete the [multi-pass code review exercise](src/multi_pass_code_review) to practice structural context decomposition.
 7. Complete the [session management strategies exercise](src/session_management_strategies) to practice resume versus fresh-start decisions.
 8. Complete the [spoke tool assignment exercise](src/spoke_tool_assignment) to practice role-scoped tools and forced tool_choice.
-9. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
-10. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
-11. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
-12. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
-13. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
-14. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
+9. Complete the [sports shop tool trace](src/sports_shop_trace) to practice Grep/Glob/Edit with Bash denied and PreToolUse logging.
+10. Complete the [multi-tool agent loop exercise](src/multi_tool_agent_loop) to practice `stop_reason`-driven tool execution.
+11. Complete the [research coordinator practice](notes/practice-hub-spoke-research-coordinator.md).
+12. Complete the [structured metadata exercise](src/structured_metadata_exercise) to practice attribution-preserving context passing.
+13. Complete the [programmatic FinOps gate exercise](src/programmatic_finops) to practice deterministic prerequisite enforcement.
+14. Rehearse Scenario 3 until you can explain why incomplete coverage is a coordinator failure, not a spoke failure.
+15. Expand notes for Domains 2–5 as you work through MCP, Claude Code, prompting, and reliability drills.
 
 ## Repository layout
 
@@ -199,6 +209,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 .
 ├── README.md
 ├── .mcp.json
+├── sports-shop/
 ├── docs/
 │   ├── agent_sdk_hooks.md
 │   ├── mcp_scoping.md
@@ -208,6 +219,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 │   ├── programmatic_finops.md
 │   ├── research_coordinator.md
 │   ├── session_management_strategies.md
+│   ├── sports_shop_trace.md
 │   ├── spoke_tool_assignment.md
 │   └── structured_metadata_exercise.md
 ├── src/
@@ -219,6 +231,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 │   ├── programmatic_finops/
 │   ├── research_coordinator/
 │   ├── session_management_strategies/
+│   ├── sports_shop_trace/
 │   ├── spoke_tool_assignment/
 │   └── structured_metadata_exercise/
 └── notes/
@@ -242,6 +255,7 @@ When output is incomplete, diagnose the **coordinator decomposition first**.
 | Multi-pass code review practice | Added |
 | Multi-tool agent loop practice | Added |
 | Session management strategies practice | Added |
+| Sports shop Grep/Glob/Edit trace practice | Added |
 | Spoke tool assignment practice | Added |
 | Hands-on research coordinator practice | Added |
 | Structured metadata context-passing practice | Added |
